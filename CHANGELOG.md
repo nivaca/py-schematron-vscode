@@ -8,6 +8,11 @@ changed. The releases, with their `.vsix` files, are on
 0.5.12 they were published in
 [py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
 
+## Unreleased
+
+- The copy of py-schematron.py agrees in number in its text report when
+  there is one offender ("1 infracción", not "1 infracciones").
+
 ## 0.12.2 — 2026-11-27 (py-schematron.py 2.7)
 
 - `tools/zenodo.py`: the description of the deposit is now the whole

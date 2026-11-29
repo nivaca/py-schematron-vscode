@@ -8,6 +8,11 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
 
+## Sin publicar
+
+- La copia de py-schematron.py concuerda en número en su informe de
+  texto cuando hay una sola infracción («1 infracción», no «1 infracciones»).
+
 ## 0.12.2 — 2026-11-27 (py-schematron.py 2.7)
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
