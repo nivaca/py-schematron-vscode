@@ -8,7 +8,7 @@ changed. The releases, with their `.vsix` files, are on
 0.5.12 they were published in
 [py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
 
-## Unreleased
+## 0.13.0 — 2026-12-01 (py-schematron.py 2.8)
 
 - The copy of the installers comes from py-schematron with its new `--link`
   mode (for clones; the extension does not use it).

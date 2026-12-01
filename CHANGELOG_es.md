@@ -8,7 +8,7 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
 
-## Sin publicar
+## 0.13.0 — 2026-12-01 (py-schematron.py 2.8)
 
 - La copia de los instaladores viene de py-schematron con su nuevo modo
   `--link` (para clones; la extensión no lo usa).

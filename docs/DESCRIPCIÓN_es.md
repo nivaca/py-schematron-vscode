@@ -1,4 +1,4 @@
-# py-schematron-vscode 0.12.2: descripción
+# py-schematron-vscode 0.13.0: descripción
 
 ## Análisis
 
