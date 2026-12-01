@@ -28,7 +28,11 @@ jing da la posición justo después de una etiqueta de apertura, a menudo al fin
 
 ### El Python
 
-Con `schematron.pythonPath` vacío, la extensión usa el Python del entorno que crea el instalador de py-schematron, que ya tiene saxonche y lxml, y si no, `python3`. Cuando el Python no tiene esas bibliotecas, dice cuál probó y ofrece elegir otro, que verifica antes de guardarlo.
+Con `schematron.pythonPath` vacío, la extensión usa el Python del entorno que crea el instalador de py-schematron, que ya tiene saxonche y lxml, y si no, `python3`. Cuando el Python no tiene esas bibliotecas, dice cuál probó y ofrece instalarlas o elegir otro, que verifica antes de guardarlo.
+
+### Instalar saxonche y lxml desde VS Code
+
+Las bibliotecas no pueden ir dentro del `.vsix`: están compiladas para cada sistema y cada versión de Python, y saxonche sola pesa casi 40 MB. El `.vsix` lleva en cambio los instaladores de py-schematron (`installers/`, copiados por `tools/sync-plugins.py` del programa), y la orden *Schematron: Install saxonche and lxml…* los ejecuta: `install.sh` con `sh`, o `install.ps1` con PowerShell en Windows. El error de una biblioteca que falta la ofrece como primer botón. Antes de empezar, un diálogo dice qué hace el instalador, dónde deja las cosas y que necesita internet. Mientras trabaja, una notificación con un botón para cancelar; todo lo que escribe el instalador va a la salida de Schematron, línea por línea. Si falla, el error da las últimas líneas del instalador (por ejemplo, que no encontró Python 3.15) y la salida enumera las causas habituales; si funciona, vuelve a validar los documentos abiertos con el Python nuevo, o avisa de que `schematron.pythonPath` sigue nombrando otro y ofrece vaciarlo. La copia de py-schematron.py encuentra además las hojas de TEI que descargó el instalador.
 
 ### jing en Windows
 
@@ -40,7 +44,7 @@ Cada versión lleva su copia de py-schematron.py, que `tools/sync-plugins.py`, e
 
 ## Validación
 
-La extensión tiene 18 pruebas automáticas (`npm test`), que corren con el ejecutor de pruebas de Node. Comprueban cómo los informes de py-schematron.py y de jing se convierten en diagnósticos, las gravedades, dónde empiezan y terminan los subrayados, los mensajes de error, qué Python se elige y cómo se ejecuta jing; una de ellas ejecuta py-schematron.py de principio a fin.
+La extensión tiene 22 pruebas automáticas (`npm test`), que corren con el ejecutor de pruebas de Node. Comprueban cómo los informes de py-schematron.py y de jing se convierten en diagnósticos, las gravedades, dónde empiezan y terminan los subrayados, los mensajes de error, qué Python se elige, cómo se ejecutan jing y el instalador en cada sistema, el motivo que se da cuando este falla y que los instaladores estén en el paquete; una de ellas ejecuta py-schematron.py de principio a fin.
 
 Otra prueba (`npm run test:integration`) ejecuta la extensión dentro de un VS Code real, sin pantalla y con un perfil propio: comprueba que los errores caigan en las líneas correctas y se vean subrayados, que se encuentre un elemento mal escrito, que se valide el texto sin guardar, que *Refresh Schema* recoja un esquema cambiado en un pequeño servidor web, que *Go to Rule* abra el esquema en el assert y qué muestra *About*. Esa prueba encontró los subrayados de ancho cero y el error señalado lejos de su causa, que las pruebas contra un editor simulado no habían visto.
 

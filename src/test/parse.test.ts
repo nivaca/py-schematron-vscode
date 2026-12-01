@@ -7,7 +7,7 @@ import * as path from 'node:path';
 import {
   ValidateOutput, explainFailure, itemsFromJing, itemsFromMalformed, itemsFromValidate,
   severityFor, underline, downloadedUrl, aboutDetail, REPOSITORY, parseOutput,
-  installerPython, choosePython, jingCommand,
+  installerPython, choosePython, jingCommand, installerHome, setupCommand, setupReason, SETUP_CAUSES,
 } from '../parse';
 
 test('severityFor maps Schematron roles', () => {
@@ -228,3 +228,38 @@ test('jingCommand: the setting (a .jar with Java), else $JING, $JING_JAR, jing',
   assert.deepEqual(jingCommand('', {}), ['jing']);
 });
 
+
+test('installerHome: the folder that holds the installer\'s venv/', () => {
+  assert.equal(installerHome('linux', '/home/a', {}), '/home/a/.local/share/py-schematron');
+  assert.equal(installerHome('linux', '/home/a', { XDG_DATA_HOME: '/d' }), '/d/py-schematron');
+  assert.equal(installerHome('darwin', '/Users/a', {}), '/Users/a/Library/Application Support/py-schematron');
+  // (path is the host's: on Windows these are backslashes throughout)
+  assert.ok(installerHome('win32', 'C:\\Users\\a', { LOCALAPPDATA: 'C:\\Users\\a\\AppData\\Local' })
+    .endsWith('py-schematron'));
+});
+
+test('setupCommand: sh on Linux and macOS, PowerShell (Bypass) on Windows', () => {
+  assert.deepEqual(setupCommand('linux', '/ext'), ['sh', '/ext/installers/install.sh']);
+  assert.deepEqual(setupCommand('darwin', '/ext'), ['sh', '/ext/installers/install.sh']);
+  const w = setupCommand('win32', 'C:\\ext');
+  assert.equal(w[0], 'powershell.exe');
+  assert.ok(w.includes('Bypass'));
+  assert.equal(w[w.length - 1], 'C:\\ext\\installers\\install.ps1');
+});
+
+test('setupReason: the installer\'s last lines, without the command line', () => {
+  assert.equal(setupReason('$ sh install.sh\n\nfirst\n\nsecond\n'), 'first second');
+  assert.equal(setupReason('a\nb\r\nc\nd\n'), 'b c d');
+  assert.equal(setupReason('$ sh install.sh\n\n'), undefined);
+  assert.match(SETUP_CAUSES, /Python 3\.15/);
+});
+
+test('the installers that the setup command runs come with the extension', () => {
+  const root = path.resolve(__dirname, '..', '..');
+  for (const f of ['install.sh', 'install.ps1', 'install.py']) {
+    assert.ok(fs.existsSync(path.join(root, 'installers', f)), `installers/${f}`);
+  }
+  // .vscodeignore must not leave them out of the .vsix
+  const ignore = fs.readFileSync(path.join(root, '.vscodeignore'), 'utf8');
+  assert.ok(!/^installers/m.test(ignore));
+});

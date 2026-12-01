@@ -13,7 +13,7 @@ he ran in the terminal would show while he wrote.  It began on 12
 November in the `vscode/` folder of the program's repository, and has
 had a repository of its own since version 0.6.0; its name and ID
 (`NicolasVaughan.validate-schematron`) have not changed through the
-program's renamings.  Here I explain how it was made, in seven stages.
+program's renamings.  Here I explain how it was made, in eight stages.
 
 The extension is free software, under the GNU General Public License,
 version 3 or later (until 0.5.2 it was under the MIT licence).  It has
@@ -156,20 +156,56 @@ which the extension runs with Java, and when the setting is empty, its
 new default, it uses `$JING`, the `jing.jar` named by `$JING_JAR`, or the
 `jing` command.
 
+8. Installing the libraries from VS Code
+----------------------------------------
+
+The first thing a new user meets is still a terminal: the extension
+needs a Python with saxonche and lxml, and py-schematron's installer,
+the easiest way to get one, was typed there.  The libraries cannot come
+inside the `.vsix`: they are compiled for each system and each version
+of Python, and saxonche alone is almost 40 MB, so a package for each
+platform would weigh 45 MB and still break with the next Python.  The
+`.vsix` carries the installers instead (`installers/`, copied by the
+program's `tools/sync-plugins.py`), and the command *Schematron:
+Install saxonche and lxml…* runs them: `install.sh` with `sh`, or
+`install.ps1` with PowerShell on Windows.  The error that says a
+library is missing offers it as its first button, *Install
+Automatically…*.
+
+The command asks first, in a dialog that says what the installer does,
+where it puts things, and that it needs the internet.  Then a
+notification shows it is working, with a button to cancel, and
+everything the installer prints goes to the Schematron output, line by
+line.  If it fails, the error gives the installer's own last lines (that
+no Python 3.15 was found, for instance), and the output lists the usual
+causes; if it works, the open documents are validated again with the new
+Python.  When `schematron.pythonPath` names another Python, which takes
+precedence, the message says so and offers to empty it.
+
+The installer also downloads the two TEI stylesheets that ODD schemas
+need, but into its own folder, where the extension's py-schematron.py
+did not look, so an ODD schema still failed after a successful setup.
+Since then the program looks there too.
+
 Testing
 -------
 
-The extension has 18 automated tests (`npm test`), run with Node's own
+The extension has 22 automated tests (`npm test`), run with Node's own
 test runner.  They check how the reports of py-schematron.py and of jing
 become diagnostics, the severities, where the underlines start and end,
-the error messages, which Python is chosen, and how jing is run; one of
+the error messages, which Python is chosen, how jing is run, how the
+installer is run on each system, the reason given for its failure, and
+that the installers are in the package; one of
 them runs py-schematron.py from beginning to end.  Another test (`npm run
 test:integration`) runs the extension inside a real VS Code, without a
 screen and with a profile of its own: it checks that the errors land on
 the right lines and are visibly underlined, that a misspelt element is
 found, that unsaved changes are validated, that *Refresh Schema* picks
 up a schema changed on a small web server, that *Go to Rule* opens the
-schema at the assert, and what *About* shows.
+schema at the assert, what *About* shows, and that *Install saxonche
+and lxml…* is a command.  With `SCHEMATRON_IT_SETUP=1` it also runs that
+command for real, into a temporary home folder, and checks that the
+installer made its Python.
 
 On GitHub both kinds of test run on Linux and Windows at every push, and
 on macOS for each release.  `tools/release.py` runs the unit tests again
@@ -177,5 +213,5 @@ before each release, packages the `.vsix`, and checks that the files
 downloaded from Codeberg and GitHub are the ones it uploaded.  The
 screenshots of the READMEs are made by the program's
 `tools/screenshots.py`, which drives a real VS Code on a hidden display.
-The extension has about 800 lines of TypeScript, and its tests about
-520.
+The extension has about 990 lines of TypeScript, and its tests about
+640.

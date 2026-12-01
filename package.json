@@ -59,6 +59,11 @@
         "category": "Schematron"
       },
       {
+        "command": "schematron.setup",
+        "title": "Install saxonche and lxml…",
+        "category": "Schematron"
+      },
+      {
         "command": "schematron.refreshSchema",
         "title": "Refresh Schema",
         "category": "Schematron"
@@ -107,7 +112,7 @@
         "schematron.pythonPath": {
           "type": "string",
           "default": "",
-          "description": "Python interpreter that has the saxonche and lxml libraries. Leave it empty to use the one made by py-schematron's installer, if it is installed (see 'Schematron: Setup Guide'), or else python3. Otherwise, for example ~/.venvs/schematron/bin/python (Linux, macOS) or %USERPROFILE%\\.venvs\\schematron\\Scripts\\python.exe (Windows); the command 'Schematron: Select Python Interpreter…' sets it.",
+          "description": "Python interpreter that has the saxonche and lxml libraries. Leave it empty to use the one made by py-schematron's installer, if it is installed (the command 'Schematron: Install saxonche and lxml…' runs that installer), or else python3. Otherwise, for example ~/.venvs/schematron/bin/python (Linux, macOS) or %USERPROFILE%\\.venvs\\schematron\\Scripts\\python.exe (Windows); the command 'Schematron: Select Python Interpreter…' sets it.",
           "scope": "machine-overridable"
         },
         "schematron.validatorPath": {

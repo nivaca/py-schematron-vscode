@@ -9,11 +9,12 @@ the Problems panel.
 
 ## Before you start
 
-> **This extension needs Python on your computer, with two extra Python
-> libraries: `saxonche` and `lxml`.** VS Code does not install them for you.
-> Without them the extension cannot check anything, and the status bar shows
-> *Schematron: failed*. py-schematron's installer sets them up with one
-> command (step 2), and the extension then finds them by itself.
+> **This extension needs Python 3.15 or later on your computer, with two
+> extra Python libraries: `saxonche` and `lxml`.** You install Python
+> yourself (step 1). The two libraries the extension can install for you,
+> with one command (step 2), and it then finds them by itself. Without
+> them the extension cannot check anything, and the status bar shows
+> *Schematron: failed*.
 
 ### 1. Check that Python is installed
 
@@ -35,11 +36,53 @@ If you get an error such as *command not found*, install Python first:
 
 Then close the terminal, open a new one, and check again.
 
-### 2. Install the libraries with py-schematron's installer
+### 2. Let the extension install the libraries
 
-py-schematron's installer makes a Python environment of its own with
-saxonche and lxml, in your user folders, without administrator rights. In
-VS Code's terminal, type:
+Open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on macOS),
+type **Schematron: Install saxonche and lxml…** and press Enter. (The same
+thing is offered by the button **Install Automatically…** of the error that
+appears when you open a TEI file and the libraries are missing.)
+
+A dialog says what will happen and asks for your consent. When you click
+**Install**, the extension runs py-schematron's installer, which comes with
+the extension (in its `installers/` folder). The installer:
+
+- looks for Python 3.15 or later on your computer (it does not install
+  Python itself: that is step 1);
+- makes a Python environment of its own with saxonche and lxml, together
+  with the latest release of py-schematron and the two TEI stylesheets that
+  ODD schemas need, in one folder:
+
+  | System | Folder |
+  |---|---|
+  | Linux | `~/.local/share/py-schematron` (or `$XDG_DATA_HOME/py-schematron`) |
+  | macOS | `~/Library/Application Support/py-schematron` |
+  | Windows | `%LOCALAPPDATA%\py-schematron` |
+
+- adds the commands `py-schematron.py` and `py-schematron-all.py` for the
+  terminal (on Windows, `py-schematron` and `py-schematron-all`).
+
+It needs the internet (it downloads from GitHub, or Codeberg if GitHub
+can't be reached, and from PyPI) and no administrator rights. It takes
+from a few seconds to a minute or two, while a notification shows it is
+working (its **Cancel** button stops it). Everything it prints appears in
+**Output › Schematron** (the output panel opens by itself), so you can
+follow it.
+
+When it is done, a message says *saxonche and lxml are installed (Python:
+…)*, and the open documents are validated again: there is nothing to set.
+The extension uses that Python while `schematron.pythonPath` is empty, as
+it is at first. If you had set `schematron.pythonPath` before, the message
+says so instead, because that setting takes precedence, and its button
+**Use the Installed Python** empties it.
+
+If it fails, the error says why, with the installer's own words (for
+instance *py-schematron needs Python 3.15 or later, and none was found*),
+and **Output › Schematron** has all its messages and the common causes; see
+[If something goes wrong](#if-something-goes-wrong). Run the command again
+to update the libraries and py-schematron later on.
+
+The same installer can be run from a terminal, without the extension:
 
 **Linux and macOS:**
 
@@ -53,16 +96,13 @@ curl -LsSf https://raw.githubusercontent.com/nivaca/py-schematron/main/installer
 powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/nivaca/py-schematron/main/installers/install.ps1 | iex"
 ```
 
-It ends with *py-schematron … is installed in …*. That is all: while
-`schematron.pythonPath` is empty, as it is at first, the extension uses
-the installer's Python by itself. (The installer also gives you the
-`py-schematron` command for the terminal; py-schematron's
+py-schematron's
 [README](https://codeberg.org/nivaca/py-schematron#21-with-the-installer-linux-macos-windows)
-explains it in detail, and how to update or remove it.)
+explains the installer in detail, and how to remove what it installs.
 
 ### 3. Or install them by hand, instead
 
-Skip this if you used the installer. To manage the Python yourself, put the
+Skip this if you used step 2. To manage the Python yourself, put the
 two libraries into a folder of their own, a *virtual environment*, so that
 they don't interfere with anything else on your computer. (Recent Linux and
 macOS systems refuse `pip install` outside one, with an
@@ -135,7 +175,12 @@ Without jing, the extension simply skips the structural checks.
 
 | What you see | What to do |
 |---|---|
-| *The Python interpreter "…" does not have the 'saxonche' module* | Step 2 was skipped, or `schematron.pythonPath` names another Python: run the installer (step 2) and empty that setting. The notification's **Setup Guide** button opens these instructions. |
+| *The Python interpreter "…" does not have the 'saxonche' module* | Step 2 was skipped, or `schematron.pythonPath` names another Python: click **Install Automatically…** in that message (or run **Schematron: Install saxonche and lxml…**) and empty that setting. The message's **Setup Guide** button opens these instructions. |
+| *the installer failed (exit code 1): … py-schematron needs Python 3.15 or later, and none was found* | Install Python first (step 1), then close and reopen VS Code, so that it sees the new Python, and run **Schematron: Install saxonche and lxml…** again. |
+| *the installer failed … a Python environment could not be made … install python3-venv* | Debian and Ubuntu leave Python's `venv` module out: `sudo apt install python3.15-venv`, then run the command again. |
+| *the installer failed …* with *URLError*, *timed out* or *Could not find a version that satisfies the requirement saxonche* | The installer could not reach GitHub, Codeberg or PyPI: check the internet connection (or the proxy), then run the command again. If PyPI has no saxonche for your system and Python, install by hand (step 3) with another Python. |
+| *sh could not be started* or *powershell.exe could not be started*, so the installer could not run | The installer needs `sh` (Linux, macOS) or PowerShell (Windows). Install the libraries by hand instead (step 3). |
+| *the installer was cancelled*, or it takes very long | It stops after 15 minutes. **Output › Schematron** shows where it was: usually pip downloading saxonche (about 40 MB). |
 | *Could not run the Python interpreter "…"* | The path in `schematron.pythonPath` is wrong: empty it to use the installer's Python, or run **Schematron: Select Python Interpreter…** again. |
 | *externally-managed-environment* when running `pip` | Use the installer (step 2), or the commands of step 3 exactly: both install into an environment of their own. |
 | Nothing at all happens in an XML file | The file has no `<?xml-model?>` line, so the extension does not know its schema: add one, set `schematron.schema`, or run **Schematron: Validate Current File**. |
@@ -227,6 +272,7 @@ Open the Command Palette (Ctrl+Shift+P) and type "Schematron":
 | Command | Use it to |
 |---|---|
 | Setup Guide | Open the setup steps above in your browser |
+| Install saxonche and lxml… | Install the two libraries with py-schematron's installer, which comes with the extension, after asking (see [step 2](#2-let-the-extension-install-the-libraries)); run it again to update them |
 | Validate Current File | Validate now, unsaved changes included, or a file without `<?xml-model?>` |
 | Refresh Schema | Re-download the active file's schema after it changed upstream, then re-validate the open files |
 | Show Output | See exactly what ran and any error output |
@@ -256,6 +302,9 @@ npm test            # set VALIDATE_PYTHON=/path/to/python to include the end-to-
 # Real VS Code, headless (Linux), with a throwaway profile:
 env -u WAYLAND_DISPLAY VALIDATE_PYTHON=/path/to/python JING=$(command -v jing) \
   VSCODE_PATH=/usr/share/code/code xvfb-run -a npm run test:integration
+# Add SCHEMATRON_IT_SETUP=1 to run "Install saxonche and lxml…" for real, into a
+# temporary home folder (it downloads from PyPI); JING must then be a jing.jar,
+# not a wrapper that uses $HOME
 npm run package     # -> build/release/validate-schematron-<version>.vsix
 code --install-extension build/release/validate-schematron-<version>.vsix
 ```

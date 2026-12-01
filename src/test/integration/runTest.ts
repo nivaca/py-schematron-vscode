@@ -6,6 +6,11 @@
 //   JING=/path/to/jing                optional; RelaxNG checks are skipped without it
 //   VSCODE_PATH=/usr/share/code/code  optional; otherwise a VS Code is downloaded
 //   EXTRA_DOCS=/a.xml:/b.xml          optional; also open these and print their diagnostics
+//   SCHEMATRON_IT_SETUP=1             optional; also run "Install saxonche and lxml" for real,
+//                                     into a temporary HOME, from the py-schematron clone
+//                                     next to this one (or SCHEMATRON_IT_SETUP_FROM); then
+//                                     JING must not depend on $HOME (a wrapper in ~/bin that
+//                                     runs ~/bin/jing.d/... breaks): give the jing.jar itself
 //
 //   xvfb-run -a npm run test:integration
 
@@ -42,6 +47,7 @@ async function main() {
   const userData = path.join(root, 'user-data');
   fs.mkdirSync(ws);
   fs.mkdirSync(path.join(userData, 'User'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'home'));
 
   fs.writeFileSync(path.join(ws, 'schema.rng'), rng(2));
 
@@ -92,6 +98,14 @@ async function main() {
         SCHEMATRON_IT_JING: process.env.JING ? '1' : '',
         SCHEMATRON_IT_EXTRA: process.env.EXTRA_DOCS || '',
         SCHEMATRON_IT_SERVED: served,
+        // la instalación de verdad va a un HOME temporal, nunca al del usuario
+        ...(process.env.SCHEMATRON_IT_SETUP === '1' ? {
+          HOME: path.join(root, 'home'),
+          XDG_DATA_HOME: path.join(root, 'home', 'data'),
+          LOCALAPPDATA: path.join(root, 'home', 'AppData', 'Local'),
+          SCHEMATRON_IT_SETUP_FROM: process.env.SCHEMATRON_IT_SETUP_FROM
+            || path.resolve(__dirname, '..', '..', '..', '..', 'py-schematron'),
+        } : {}),
       },
       launchArgs: [ws, '--user-data-dir', userData,
                    '--extensions-dir', path.join(root, 'extensions'),

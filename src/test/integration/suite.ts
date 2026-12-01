@@ -163,6 +163,25 @@ export async function run(): Promise<void> {
     await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
   });
 
+  await check('Install saxonche and lxml is a command', async () => {
+    const all = await vscode.commands.getCommands(true);
+    assert.ok(all.includes('schematron.setup'));
+  });
+
+  // the real installer, into a temporary HOME (runTest.ts sets it): only with
+  // SCHEMATRON_IT_SETUP=1, since it downloads saxonche and lxml from PyPI
+  if (process.env.SCHEMATRON_IT_SETUP_FROM) {
+    await check('Install saxonche and lxml runs the installer that comes with the extension', async () => {
+      const res = await vscode.commands.executeCommand<{ status: string; python?: string; reason?: string }>(
+        'schematron.setup', { yes: true, args: ['--from', process.env.SCHEMATRON_IT_SETUP_FROM, '--no-tei-stylesheets'] });
+      console.log(`    ${res?.status} ${res?.python ?? res?.reason ?? ''}`);
+      // the test settings name a Python of their own, which takes precedence
+      assert.equal(res?.status, 'overridden');
+      assert.ok(res?.python && fs.existsSync(res.python), 'the installer made its Python');
+      assert.ok(res.python.startsWith(process.env.HOME!), 'inside the temporary HOME');
+    });
+  }
+
   for (const f of (process.env.SCHEMATRON_IT_EXTRA || '').split(':').filter(Boolean)) {
     await check(`extra document ${path.basename(f)} (diagnostics printed, not checked)`, async () => {
       const doc = await vscode.workspace.openTextDocument(f);

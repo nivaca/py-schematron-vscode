@@ -5,6 +5,7 @@ import * as os from 'os';
 import * as path from 'path';
 import {
   Item, ValidateOutput, downloadedUrl, explainFailure, itemsFromJing, itemsFromValidate, underline, aboutDetail, REPOSITORY, parseOutput, installerPython, choosePython, jingCommand,
+  installerHome, setupCommand, setupReason, SETUP_CAUSES,
 } from './parse';
 
 let diagnostics: vscode.DiagnosticCollection;
@@ -76,6 +77,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('schematron.selectInterpreter', chooseInterpreter),
     vscode.commands.registerCommand('schematron.refreshSchema', refreshSchema),
     vscode.commands.registerCommand('schematron.setupGuide', openSetupGuide),
+    vscode.commands.registerCommand('schematron.setup', setup),
     vscode.commands.registerCommand('schematron.about', about),
     vscode.commands.registerCommand('schematron.goToRule', goToRule),
     vscode.languages.registerCodeActionsProvider({ language: 'xml' }, ruleActions),
@@ -220,9 +222,9 @@ async function validate(doc: vscode.TextDocument, manual: boolean,
     let parsed: ValidateOutput | undefined;
     if (r.spawnError) {
       const msg = `Could not run the Python interpreter "${python}" ` +
-        `(${r.spawnError.code ?? r.spawnError.message}). Install py-schematron with its ` +
-        `installer, which the extension then finds by itself (Schematron: Setup Guide), ` +
-        `or set schematron.pythonPath to a Python that has saxonche and lxml.`;
+        `(${r.spawnError.code ?? r.spawnError.message}). Install saxonche and lxml with the ` +
+        `command "Schematron: Install saxonche and lxml…", or set schematron.pythonPath to a ` +
+        `Python that has them (Schematron: Setup Guide).`;
       items = [failure(msg)];
       failedMessage = msg;
       void notifyInterpreter(msg);
@@ -369,9 +371,13 @@ async function refreshSchema(): Promise<RefreshResult> {
 async function notifyInterpreter(message: string) {
   if (interpreterNotified) { return; }
   interpreterNotified = true;
-  const guide = 'Setup Guide', choose = 'Choose Interpreter…', settings = 'Open Settings';
-  const pick = await vscode.window.showErrorMessage(`Schematron: ${message}`, guide, choose, settings);
-  if (pick === guide) {
+  const install = 'Install Automatically…', guide = 'Setup Guide', choose = 'Choose Interpreter…',
+        settings = 'Open Settings';
+  const pick = await vscode.window.showErrorMessage(`Schematron: ${message}`, install, guide, choose,
+                                                    settings);
+  if (pick === install) {
+    await setup();
+  } else if (pick === guide) {
     await openSetupGuide();
   } else if (pick === choose) {
     await chooseInterpreter();
@@ -401,7 +407,8 @@ async function chooseInterpreter() {
     const again = 'Choose Another…', guide = 'Setup Guide';
     const pick = await vscode.window.showErrorMessage(
       `Schematron: "${python}" was not saved because ${why}. ` +
-      `Install them with: "${python}" -m pip install saxonche lxml`, again, guide);
+      `Install them with: "${python}" -m pip install saxonche lxml, or use the command ` +
+      `"Schematron: Install saxonche and lxml…".`, again, guide);
     if (pick === again) { await chooseInterpreter(); }
     if (pick === guide) { await openSetupGuide(); }
     return;
@@ -410,6 +417,155 @@ async function chooseInterpreter() {
   await vscode.workspace.getConfiguration('schematron')
     .update('pythonPath', python, vscode.ConfigurationTarget.Global);
   vscode.window.showInformationMessage(`Schematron: using ${python}`);
+}
+
+/** Lo que devuelve la orden de instalación (para las pruebas). */
+interface SetupResult {
+  status: 'installed' | 'overridden' | 'failed' | 'cancelled' | 'busy';
+  python?: string;
+  reason?: string;
+}
+
+let setupRunning = false;
+
+/** Runs the installer, line by line into the output channel; it can be
+ *  cancelled from the progress notification. */
+function runInstaller(cmd: string, args: string[], cwd: string,
+                      token: vscode.CancellationToken):
+    Promise<{ code: number | null; text: string; spawnError?: NodeJS.ErrnoException; cancelled: boolean }> {
+  return new Promise(resolve => {
+    output.appendLine(`$ ${[cmd, ...args].map(a => (/\s/.test(a) ? `"${a}"` : a)).join(' ')}`);
+    const p = spawn(cmd, args, { cwd });
+    let text = '', pending = '', cancelled = false;
+    // pip escribe \r en sus barras de progreso: cada trozo, a líneas enteras
+    const take = (d: Buffer | string) => {
+      pending += d.toString().replace(/\r(?!\n)/g, '\n');
+      const lines = pending.split(/\r?\n/);
+      pending = lines.pop() ?? '';
+      for (const l of lines) { output.appendLine(l); text += l + '\n'; }
+    };
+    p.stdout.on('data', take);
+    p.stderr.on('data', take);
+    // (a slow PyPI can take minutes; more than 15 is a hang)
+    const timer = setTimeout(() => { take('\nTimed out after 15 minutes.\n'); p.kill(); }, 15 * 60 * 1000);
+    const sub = token.onCancellationRequested(() => { cancelled = true; p.kill(); });
+    const done = (code: number | null, spawnError?: NodeJS.ErrnoException) => {
+      clearTimeout(timer);
+      sub.dispose();
+      if (pending) { output.appendLine(pending); text += pending; pending = ''; }
+      resolve({ code, text, spawnError, cancelled });
+    };
+    p.on('error', (e: NodeJS.ErrnoException) => done(null, e));
+    p.on('close', code => done(code));
+  });
+}
+
+/** "Schematron: Install saxonche and lxml…": runs the copy of py-schematron's
+ *  installer that comes with the extension, after asking, and then validates
+ *  the open documents again with the Python it made. `options.yes` skips the
+ *  question and `options.args` adds arguments for the installer (both for
+ *  the tests). */
+async function setup(options: { yes?: boolean; args?: string[] } = {}): Promise<SetupResult> {
+  if (setupRunning) {
+    vscode.window.showInformationMessage('Schematron: the installer is already running (see Output › Schematron).');
+    return { status: 'busy' };
+  }
+  const home = installerHome(process.platform, os.homedir(), process.env);
+  const installed = installerPython(process.platform, os.homedir(), process.env);
+  if (!options.yes) {
+    const install = 'Install';
+    const pick = await vscode.window.showInformationMessage(
+      'Schematron: install saxonche and lxml with py-schematron\'s installer?',
+      { modal: true, detail:
+        'The installer comes with the extension. It:\n' +
+        '• looks for Python 3.15 or later on this computer (it does not install Python itself);\n' +
+        `• makes a Python environment with saxonche and lxml in ${home}, with the latest ` +
+        'release of py-schematron and the two TEI stylesheets that ODD schemas need;\n' +
+        `• adds the commands ${process.platform === 'win32' ? 'py-schematron and py-schematron-all'
+                                                          : 'py-schematron.py and py-schematron-all.py'} ` +
+        'for the terminal.\n\n' +
+        'It needs the internet (GitHub or Codeberg, and PyPI) and no administrator rights. ' +
+        'Its messages appear in Output › Schematron. Running it again updates the installation.' },
+      install);
+    if (pick !== install) { return { status: 'cancelled' }; }
+  }
+
+  const [cmd, ...first] = setupCommand(process.platform, extensionRoot);
+  output.show(true);
+  output.appendLine('');
+  output.appendLine(`Installing saxonche and lxml with py-schematron's installer, in ${home}`);
+  setupRunning = true;
+  let r;
+  try {
+    r = await vscode.window.withProgress(
+      { location: vscode.ProgressLocation.Notification, cancellable: true,
+        title: 'Schematron: installing saxonche and lxml (see Output › Schematron)…' },
+      // desde la carpeta del instalador, que siempre existe
+      (_progress, token) => runInstaller(cmd, [...first, ...(options.args ?? [])],
+                                         path.join(extensionRoot, 'installers'), token));
+  } finally {
+    setupRunning = false;
+  }
+
+  const showOutput = 'Show Output', guide = 'Setup Guide', again = 'Try Again';
+  const afterFailure = async (pick: string | undefined) => {
+    if (pick === showOutput) { output.show(); }
+    if (pick === guide) { await openSetupGuide(); }
+    if (pick === again) { await setup(); }
+  };
+  if (r.cancelled) {
+    output.appendLine('The installation was cancelled.');
+    vscode.window.showWarningMessage('Schematron: the installation of saxonche and lxml was cancelled.');
+    return { status: 'cancelled' };
+  }
+  if (r.spawnError) {
+    const reason = `${cmd} could not be started (${r.spawnError.code ?? r.spawnError.message})`;
+    output.appendLine(`Schematron: ${reason}. Install saxonche and lxml by hand, as the Setup Guide explains.`);
+    void vscode.window.showErrorMessage(
+      `Schematron: ${reason}, so the installer could not run. Install saxonche and lxml by hand, ` +
+      'as the Setup Guide explains.', guide, showOutput).then(afterFailure);
+    return { status: 'failed', reason };
+  }
+  if (r.code !== 0 || !fs.existsSync(installed)) {
+    const reason = r.code !== 0
+      ? (setupReason(r.text) ?? 'it gave no message')
+      : `it ended, but there is no ${installed}`;
+    output.appendLine(`The installer failed (exit code ${r.code}): ${reason}`);
+    output.appendLine(SETUP_CAUSES);
+    void vscode.window.showErrorMessage(
+      `Schematron: the installer failed (exit code ${r.code}): ${reason}`,
+      showOutput, guide, again).then(afterFailure);
+    return { status: 'failed', reason };
+  }
+
+  output.appendLine(`Done: saxonche and lxml are installed, with ${installed}.`);
+  // un schematron.pythonPath puesto a mano tiene precedencia
+  const setting = vscode.workspace.getConfiguration('schematron').get<string>('pythonPath');
+  if (setting && setting !== installed) {
+    output.appendLine(`schematron.pythonPath is still "${setting}", which takes precedence; ` +
+                      'empty it to use the installed Python.');
+    const use = 'Use the Installed Python';
+    void vscode.window.showWarningMessage(
+      `Schematron: saxonche and lxml are installed, but schematron.pythonPath is "${setting}", ` +
+      `which takes precedence. Empty it to use ${installed}.`, use).then(async pick => {
+      if (pick !== use) { return; }
+      const c = vscode.workspace.getConfiguration('schematron');
+      const where = c.inspect<string>('pythonPath');
+      // vaciarlo donde esté puesto; el cambio de ajustes vuelve a validar
+      if (where?.globalValue !== undefined) {
+        await c.update('pythonPath', undefined, vscode.ConfigurationTarget.Global);
+      }
+      if (where?.workspaceValue !== undefined) {
+        await c.update('pythonPath', undefined, vscode.ConfigurationTarget.Workspace);
+      }
+    });
+    return { status: 'overridden', python: installed };
+  }
+  interpreterNotified = false;
+  revalidateOpen();
+  vscode.window.showInformationMessage(
+    `Schematron: saxonche and lxml are installed (Python: ${installed}); the open documents are validated again.`);
+  return { status: 'installed', python: installed };
 }
 
 /** Shows what the extension is (version, author, licence, repository) and

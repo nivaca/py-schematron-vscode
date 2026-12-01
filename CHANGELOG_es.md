@@ -10,6 +10,27 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 
 ## Sin publicar
 
+- **La orden *Schematron: Install saxonche and lxml…* instala las dos
+  bibliotecas.** La extensión lleva ahora una copia de los instaladores de
+  py-schematron (`installers/`, dentro del `.vsix`), y la orden la ejecuta
+  después de preguntar: `install.sh` con `sh`, o `install.ps1` con
+  PowerShell en Windows. Necesita Python 3.15 o posterior y conexión a
+  internet. El error que dice que falta una biblioteca la ofrece como
+  primer botón, *Install Automatically…*. Mientras trabaja, una
+  notificación permite cancelarla, y todo lo que escribe el instalador va a
+  Output › Schematron, línea por línea. Si falla, el error da el motivo del
+  propio instalador (sus últimas líneas) y la salida enumera las causas
+  habituales; si funciona, se validan de nuevo los documentos abiertos, o
+  un mensaje avisa de que `schematron.pythonPath` sigue nombrando otro
+  Python y ofrece vaciarlo. «Before you start», en el README, lo explica
+  paso a paso, con una tabla de fallos.
+- La copia de py-schematron.py encuentra también las hojas de TEI que
+  descargó el instalador, de modo que los esquemas ODD funcionan después
+  de la instalación.
+- Cuatro pruebas unitarias más (22), y una prueba de integración que
+  ejecuta el instalador real en una carpeta personal temporal
+  (`SCHEMATRON_IT_SETUP=1`).
+
 - La copia de py-schematron.py concuerda en número en su informe de
   texto cuando hay una sola infracción («1 infracción», no «1 infracciones»).
 

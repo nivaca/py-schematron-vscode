@@ -221,9 +221,9 @@ export function explainFailure(stderr: string, python: string): Failure {
     return {
       interpreter: true,
       message: `The Python interpreter "${python}" does not have the '${mod}' module. ` +
-        `The easiest fix is py-schematron's installer, which the extension then finds by ` +
-        `itself (Schematron: Setup Guide). Or choose an interpreter that has saxonche and ` +
-        `lxml (schematron.pythonPath), or install them into this one: ` +
+        `The easiest fix is the command "Schematron: Install saxonche and lxml…", which ` +
+        `installs them with py-schematron's installer. Or choose an interpreter that has ` +
+        `saxonche and lxml (schematron.pythonPath), or install them into this one: ` +
         `"${python}" -m pip install saxonche lxml`,
     };
   }
@@ -269,6 +269,40 @@ export function installerPython(platform: string, home: string,
   return path.join(env.XDG_DATA_HOME || path.join(home, '.local', 'share'),
                    'py-schematron', 'venv', 'bin', 'python');
 }
+
+/** La carpeta del instalador de py-schematron (la que contiene venv/). */
+export function installerHome(platform: string, home: string,
+                              env: Record<string, string | undefined>): string {
+  // venv/bin/python o venv\Scripts\python.exe: tres niveles más arriba
+  return path.dirname(path.dirname(path.dirname(installerPython(platform, home, env))));
+}
+
+/** The command line that runs the copy of py-schematron's installer that
+ *  comes with the extension (in its installers/ folder). install.sh and
+ *  install.ps1 find Python 3.15 or later and run install.py with it. */
+export function setupCommand(platform: string, root: string): string[] {
+  if (platform === 'win32') {
+    // PowerShell no ejecuta scripts sin firmar salvo con Bypass
+    return ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+            '-File', path.win32.join(root, 'installers', 'install.ps1')];
+  }
+  return ['sh', path.posix.join(root, 'installers', 'install.sh')];
+}
+
+/** El motivo de un fallo del instalador: sus últimas líneas con algo que
+ *  decir (hasta tres), sin la línea de órdenes que se muestra arriba. */
+export function setupReason(text: string): string | undefined {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('$ '));
+  return lines.length ? lines.slice(-3).join(' ') : undefined;
+}
+
+/** What usually makes the installer fail, for the output and the dialogs. */
+export const SETUP_CAUSES =
+  'Common causes: no Python 3.15 or later on this computer (install it, then run ' +
+  '"Schematron: Install saxonche and lxml…" again); no venv module (Debian, Ubuntu: ' +
+  'sudo apt install python3.15-venv); no internet, or GitHub, Codeberg or PyPI unreachable ' +
+  '(the installer downloads the latest release of py-schematron, the TEI stylesheets, ' +
+  'saxonche and lxml). The Setup Guide explains how to install them by hand.';
 
 /** The Python to run: the setting; or else the installer's, if it exists;
  *  or else python3 (python on Windows). */

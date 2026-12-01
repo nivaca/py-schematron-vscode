@@ -10,6 +10,24 @@ changed. The releases, with their `.vsix` files, are on
 
 ## Unreleased
 
+- **The command *Schematron: Install saxonche and lxml…* installs the
+  two libraries.** The extension now carries a copy of py-schematron's
+  installers (`installers/`, in the `.vsix`), and the command runs it,
+  after asking: `install.sh` with `sh`, or `install.ps1` with PowerShell
+  on Windows. It needs Python 3.15 or later and the internet. The error
+  that says a library is missing offers it as its first button, *Install
+  Automatically…*. While it works, a notification can cancel it, and all
+  that the installer prints goes to Output › Schematron, line by line. If
+  it fails, the error gives the installer's own reason (its last lines),
+  and the output lists the common causes; if it works, the open documents
+  are validated again, or a message says that `schematron.pythonPath`
+  still names another Python, and offers to empty it. The README's
+  "Before you start" explains it step by step, with a table of failures.
+- The copy of py-schematron.py also finds the TEI stylesheets that the
+  installer downloaded, so ODD schemas work after the installation.
+- Four unit tests more (22), and an integration test that runs the real
+  installer into a temporary home folder (`SCHEMATRON_IT_SETUP=1`).
+
 - The copy of py-schematron.py agrees in number in its text report when
   there is one offender ("1 infracción", not "1 infracciones").
 
