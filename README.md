@@ -228,11 +228,16 @@ and Windows, but has not been tried there yet.
 
 ## Validating against an ODD
 
-To take the rules from an **ODD** (`schematron.schemaType: "odd"`),
-`py-schematron.py` needs `odds/extract-isosch.xsl` and `common/functions.xsl`
-from the [TEI Stylesheets](https://github.com/TEIC/Stylesheets) next to it.
-Set `schematron.validatorPath` to a copy of `py-schematron.py` that has them.
-RelaxNG schemas and Schematron files need nothing extra.
+To take the rules from an **ODD** (`schematron.schemaType: "odd"`, or an
+`<?xml-model?>` that points to one), `py-schematron.py` needs two files of
+the [TEI Stylesheets](https://github.com/TEIC/Stylesheets),
+`odds/extract-isosch.xsl` and `common/functions.xsl`. **Schematron: Install
+saxonche and lxml…** downloads them (step 2), and the extension's copy of
+`py-schematron.py` finds them there, so nothing more is needed. Otherwise,
+set the environment variable `TEI_STYLESHEETS` to a clone of the TEI
+Stylesheets, or `schematron.validatorPath` to a copy of `py-schematron.py`
+with `odds/` and `common/` next to it. RelaxNG schemas and Schematron files
+need nothing extra.
 
 ## Settings
 
