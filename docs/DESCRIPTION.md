@@ -207,8 +207,8 @@ and lxml…* is a command.  With `SCHEMATRON_IT_SETUP=1` it also runs that
 command for real, into a temporary home folder, and checks that the
 installer made its Python.
 
-On GitHub both kinds of test run on Linux and Windows at every push, and
-on macOS for each release.  `tools/release.py` runs the unit tests again
+On GitHub both kinds of test run on Linux at every push, and on Windows
+and macOS when the workflow is started by hand.  `tools/release.py` runs the unit tests again
 before each release, packages the `.vsix`, and checks that the files
 downloaded from Codeberg and GitHub are the ones it uploaded.  The
 screenshots of the READMEs are made by the program's

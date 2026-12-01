@@ -48,7 +48,7 @@ La extensión tiene 22 pruebas automáticas (`npm test`), que corren con el ejec
 
 Otra prueba (`npm run test:integration`) ejecuta la extensión dentro de un VS Code real, sin pantalla y con un perfil propio: comprueba que los errores caigan en las líneas correctas y se vean subrayados, que se encuentre un elemento mal escrito, que se valide el texto sin guardar, que *Refresh Schema* recoja un esquema cambiado en un pequeño servidor web, que *Go to Rule* abra el esquema en el assert y qué muestra *About*. Esa prueba encontró los subrayados de ancho cero y el error señalado lejos de su causa, que las pruebas contra un editor simulado no habían visto.
 
-En GitHub las dos clases de prueba corren en Linux y Windows con cada cambio, y en macOS con cada versión. `tools/release.py` repite las pruebas antes de publicar, empaqueta el `.vsix` y comprueba que lo que se descarga de Codeberg y GitHub sea lo que subió. Las capturas del README se hacen con `tools/screenshots.py`, del repositorio del programa, que maneja un VS Code real en una pantalla oculta.
+En GitHub las dos clases de prueba corren en Linux con cada cambio, y en Windows y macOS cuando se lanzan a mano. `tools/release.py` repite las pruebas antes de publicar, empaqueta el `.vsix` y comprueba que lo que se descarga de Codeberg y GitHub sea lo que subió. Las capturas del README se hacen con `tools/screenshots.py`, del repositorio del programa, que maneja un VS Code real en una pantalla oculta.
 
 ## Plataforma
 
