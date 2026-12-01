@@ -10,6 +10,9 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 
 ## Sin publicar
 
+- La copia de los instaladores viene de py-schematron con su nuevo modo
+  `--link` (para clones; la extensión no lo usa).
+
 - **La orden *Schematron: Install saxonche and lxml…* instala las dos
   bibliotecas.** La extensión lleva ahora una copia de los instaladores de
   py-schematron (`installers/`, dentro del `.vsix`), y la orden la ejecuta
