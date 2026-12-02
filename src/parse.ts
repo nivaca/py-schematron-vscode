@@ -290,7 +290,7 @@ export function setupCommand(platform: string, root: string): string[] {
 }
 
 /** El motivo de un fallo del instalador: sus últimas líneas con algo que
- *  decir (hasta tres), sin la línea de órdenes que se muestra arriba. */
+ *  decir (hasta tres), sin la línea de comandos que se muestra arriba. */
 export function setupReason(text: string): string | undefined {
   const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('$ '));
   return lines.length ? lines.slice(-3).join(' ') : undefined;
