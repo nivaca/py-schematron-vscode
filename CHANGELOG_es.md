@@ -7,10 +7,18 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
-## Sin publicar
+## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
-  no se mantiene al día.
+  no se mantiene al día. El texto de *About*, el diálogo de la instalación
+  y su mensaje de error nombran solo GitHub.
+
+- La copia de py-schematron.py es la de py-schematron 2.9, y de allí vienen
+  también las copias del instalador, de `tools/release.py` y de
+  `tools/zenodo.py`: el instalador descarga solo de GitHub.
+
+- Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a
+  mano.
 
 - «Validating against an ODD», en el README, dice que la orden de
   instalación descarga las hojas de TEI, que la extensión luego encuentra.

@@ -7,10 +7,18 @@ changed. The releases, with their `.vsix` files, are on
 0.5.12 they were published in
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
-## Unreleased
+## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 
 - Releases are published on GitHub only; the Codeberg repository is no
-  longer kept up to date.
+  longer kept up to date. The About text, the setup dialog and its error
+  message name GitHub only.
+
+- The copy of py-schematron.py is that of py-schematron 2.9, and the
+  copies of its installer, `tools/release.py` and `tools/zenodo.py` come
+  from it too: the installer downloads from GitHub alone.
+
+- The tests on Windows and macOS run only when the workflow is started by
+  hand.
 
 - The README's "Validating against an ODD" says that the setup command
   downloads the TEI stylesheets, which the extension then finds.

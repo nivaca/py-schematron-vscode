@@ -13,7 +13,7 @@ he ran in the terminal would show while he wrote.  It began on 12
 November in the `vscode/` folder of the program's repository, and has
 had a repository of its own since version 0.6.0; its name and ID
 (`NicolasVaughan.validate-schematron`) have not changed through the
-program's renamings.  Here I explain how it was made, in eight stages.
+program's renamings.  Here I explain how it was made, in nine stages.
 
 The extension is free software, under the GNU General Public License,
 version 3 or later (until 0.5.2 it was under the MIT licence).  It has
@@ -186,6 +186,18 @@ The installer also downloads the two TEI stylesheets that ODD schemas
 need, but into its own folder, where the extension's py-schematron.py
 did not look, so an ODD schema still failed after a successful setup.
 Since then the program looks there too.
+
+9. GitHub only
+--------------
+
+Until 0.13.0 every release went to Codeberg and to GitHub.  Since 0.13.1 the
+releases are published on GitHub only, as those of py-schematron are.
+The About text, the setup dialog and the message of a failed setup name
+GitHub alone, and the copies of py-schematron.py, its installer and the
+release tools come from py-schematron 2.9, where the same change was
+made: the installer no longer falls back to Codeberg, and `tools/release.py` has no Codeberg steps.  The repository on
+Codeberg stays, but it is no longer kept up to date.  The tests on
+Windows and macOS are now left for the runs I start by hand.
 
 Testing
 -------
