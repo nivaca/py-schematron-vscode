@@ -12,7 +12,7 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://codeberg.org/nivaca/py-schematron-vscode"
+    "url": "https://github.com/nivaca/py-schematron-vscode"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -207,7 +207,7 @@
     "typescript": "^5.4.0"
   },
   "bugs": {
-    "url": "https://codeberg.org/nivaca/py-schematron-vscode/issues"
+    "url": "https://github.com/nivaca/py-schematron-vscode/issues"
   },
-  "homepage": "https://codeberg.org/nivaca/py-schematron-vscode"
+  "homepage": "https://github.com/nivaca/py-schematron-vscode"
 }

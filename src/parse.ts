@@ -233,7 +233,7 @@ export function explainFailure(stderr: string, python: string): Failure {
            message: lines.slice(-3).join(' ') || 'py-schematron.py failed without a message.' };
 }
 
-export const REPOSITORY = 'https://codeberg.org/nivaca/py-schematron-vscode';
+export const REPOSITORY = 'https://github.com/nivaca/py-schematron-vscode';
 
 /** The text of the About command: the extension's version, author, licence
  *  and repository, then what its py-schematron.py says of itself
@@ -300,7 +300,7 @@ export function setupReason(text: string): string | undefined {
 export const SETUP_CAUSES =
   'Common causes: no Python 3.15 or later on this computer (install it, then run ' +
   '"Schematron: Install saxonche and lxml…" again); no venv module (Debian, Ubuntu: ' +
-  'sudo apt install python3.15-venv); no internet, or GitHub, Codeberg or PyPI unreachable ' +
+  'sudo apt install python3.15-venv); no internet, or GitHub or PyPI unreachable ' +
   '(the installer downloads the latest release of py-schematron, the TEI stylesheets, ' +
   'saxonche and lxml). The Setup Guide explains how to install them by hand.';
 

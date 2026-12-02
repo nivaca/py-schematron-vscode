@@ -3,12 +3,14 @@
 Los cambios notables de la extensión Schematron Validator. Cada versión
 trae su propia copia de `py-schematron.py`; su versión se indica cuando
 cambió. Las versiones, con sus archivos `.vsix`, están en
-[Codeberg](https://codeberg.org/nivaca/py-schematron-vscode/releases) y
 [GitHub](https://github.com/nivaca/py-schematron-vscode/releases); hasta la
 0.5.12 se publicaban en
-[py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
+[py-schematron](https://github.com/nivaca/py-schematron/releases).
 
 ## Sin publicar
+
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día.
 
 - «Validating against an ODD», en el README, dice que la orden de
   instalación descarga las hojas de TEI, que la extensión luego encuentra.

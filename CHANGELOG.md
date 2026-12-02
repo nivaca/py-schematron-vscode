@@ -3,12 +3,14 @@
 All notable changes to the Schematron Validator extension. Each version
 bundles its own copy of `py-schematron.py`; its version is given where it
 changed. The releases, with their `.vsix` files, are on
-[Codeberg](https://codeberg.org/nivaca/py-schematron-vscode/releases) and
 [GitHub](https://github.com/nivaca/py-schematron-vscode/releases); until
 0.5.12 they were published in
-[py-schematron](https://codeberg.org/nivaca/py-schematron/releases).
+[py-schematron](https://github.com/nivaca/py-schematron/releases).
 
 ## Unreleased
+
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 
 - The README's "Validating against an ODD" says that the setup command
   downloads the TEI stylesheets, which the extension then finds.

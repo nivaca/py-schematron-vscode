@@ -210,7 +210,7 @@ installer made its Python.
 On GitHub both kinds of test run on Linux at every push, and on Windows
 and macOS when the workflow is started by hand.  `tools/release.py` runs the unit tests again
 before each release, packages the `.vsix`, and checks that the files
-downloaded from Codeberg and GitHub are the ones it uploaded.  The
+downloaded from GitHub are the ones it uploaded.  The
 screenshots of the READMEs are made by the program's
 `tools/screenshots.py`, which drives a real VS Code on a hidden display.
 The extension has about 990 lines of TypeScript, and its tests about

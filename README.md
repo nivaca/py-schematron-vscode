@@ -1,11 +1,11 @@
 # Schematron Validator for VS Code
 
 Validates XML/TEI documents against Schematron rules with `py-schematron.py`,
-the program of [py-schematron](https://codeberg.org/nivaca/py-schematron). It can also check
+the program of [py-schematron](https://github.com/nivaca/py-schematron). It can also check
 RelaxNG structure with jing. Results appear as squiggles in the editor and in
 the Problems panel.
 
-![The extension on a TEI document: errors underlined, the message of one, the Problems panel and the count in the status bar](https://codeberg.org/nivaca/py-schematron/raw/branch/main/docs/img/vscode_dark.png)
+![The extension on a TEI document: errors underlined, the message of one, the Problems panel and the count in the status bar](https://raw.githubusercontent.com/nivaca/py-schematron/main/docs/img/vscode_dark.png)
 
 ## Before you start
 
@@ -62,12 +62,11 @@ the extension (in its `installers/` folder). The installer:
 - adds the commands `py-schematron.py` and `py-schematron-all.py` for the
   terminal (on Windows, `py-schematron` and `py-schematron-all`).
 
-It needs the internet (it downloads from GitHub, or Codeberg if GitHub
-can't be reached, and from PyPI) and no administrator rights. It takes
-from a few seconds to a minute or two, while a notification shows it is
-working (its **Cancel** button stops it). Everything it prints appears in
-**Output › Schematron** (the output panel opens by itself), so you can
-follow it.
+It needs the internet (it downloads from GitHub and from PyPI) and no
+administrator rights. It takes from a few seconds to a minute or two, while
+a notification shows it is working (its **Cancel** button stops it).
+Everything it prints appears in **Output › Schematron** (the output panel
+opens by itself), so you can follow it.
 
 When it is done, a message says *saxonche and lxml are installed (Python:
 …)*, and the open documents are validated again: there is nothing to set.
@@ -97,7 +96,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/niv
 ```
 
 py-schematron's
-[README](https://codeberg.org/nivaca/py-schematron#21-with-the-installer-linux-macos-windows)
+[README](https://github.com/nivaca/py-schematron#21-with-the-installer-linux-macos-windows)
 explains the installer in detail, and how to remove what it installs.
 
 ### 3. Or install them by hand, instead
@@ -178,7 +177,7 @@ Without jing, the extension simply skips the structural checks.
 | *The Python interpreter "…" does not have the 'saxonche' module* | Step 2 was skipped, or `schematron.pythonPath` names another Python: click **Install Automatically…** in that message (or run **Schematron: Install saxonche and lxml…**) and empty that setting. The message's **Setup Guide** button opens these instructions. |
 | *the installer failed (exit code 1): … py-schematron needs Python 3.15 or later, and none was found* | Install Python first (step 1), then close and reopen VS Code, so that it sees the new Python, and run **Schematron: Install saxonche and lxml…** again. |
 | *the installer failed … a Python environment could not be made … install python3-venv* | Debian and Ubuntu leave Python's `venv` module out: `sudo apt install python3.15-venv`, then run the command again. |
-| *the installer failed …* with *URLError*, *timed out* or *Could not find a version that satisfies the requirement saxonche* | The installer could not reach GitHub, Codeberg or PyPI: check the internet connection (or the proxy), then run the command again. If PyPI has no saxonche for your system and Python, install by hand (step 3) with another Python. |
+| *the installer failed …* with *URLError*, *timed out* or *Could not find a version that satisfies the requirement saxonche* | The installer could not reach GitHub or PyPI: check the internet connection (or the proxy), then run the command again. If PyPI has no saxonche for your system and Python, install by hand (step 3) with another Python. |
 | *sh could not be started* or *powershell.exe could not be started*, so the installer could not run | The installer needs `sh` (Linux, macOS) or PowerShell (Windows). Install the libraries by hand instead (step 3). |
 | *the installer was cancelled*, or it takes very long | It stops after 15 minutes. **Output › Schematron** shows where it was: usually pip downloading saxonche (about 40 MB). |
 | *Could not run the Python interpreter "…"* | The path in `schematron.pythonPath` is wrong: empty it to use the installer's Python, or run **Schematron: Select Python Interpreter…** again. |
@@ -295,11 +294,11 @@ says so.
 ## License
 
 Copyright (C) 2026 Nicolas Vaughan. Free software under the GNU General
-Public License, version 3 or later; see [LICENSE](https://codeberg.org/nivaca/py-schematron-vscode/src/branch/main/LICENSE).
+Public License, version 3 or later; see [LICENSE](https://github.com/nivaca/py-schematron-vscode/blob/main/LICENSE).
 
 ## Building
 
-From a clone of [py-schematron-vscode](https://codeberg.org/nivaca/py-schematron-vscode):
+From a clone of [py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode):
 
 ```sh
 npm install
@@ -323,6 +322,6 @@ each), and deletes `build/release/` (and the deposit for Zenodo, in
 
 Packaging copies the repository's `py-schematron.py` into the extension
 (`validator/`), so the `.vsix` works on its own. That copy is kept in step
-with [py-schematron](https://codeberg.org/nivaca/py-schematron), where
+with [py-schematron](https://github.com/nivaca/py-schematron), where
 the program is developed, by its `tools/sync-plugins.py`; the changelog says
 which version each release carries.

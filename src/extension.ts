@@ -484,7 +484,7 @@ async function setup(options: { yes?: boolean; args?: string[] } = {}): Promise<
         `• adds the commands ${process.platform === 'win32' ? 'py-schematron and py-schematron-all'
                                                           : 'py-schematron.py and py-schematron-all.py'} ` +
         'for the terminal.\n\n' +
-        'It needs the internet (GitHub or Codeberg, and PyPI) and no administrator rights. ' +
+        'It needs the internet (GitHub and PyPI) and no administrator rights. ' +
         'Its messages appear in Output › Schematron. Running it again updates the installation.' },
       install);
     if (pick !== install) { return { status: 'cancelled' }; }
