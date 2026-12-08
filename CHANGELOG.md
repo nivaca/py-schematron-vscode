@@ -7,6 +7,13 @@ changed. The releases, with their `.vsix` files, are on
 0.5.12 they were published in
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
+## Unreleased
+
+- The release script (`tools/release.py`) makes the tag with
+  nicolasvaughan@proton.me, the address of the signing key, as the
+  tagger's, so that GitHub shows the tag as verified; the commits keep
+  their own address.
+
 ## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 
 - Releases are published on GitHub only; the Codeberg repository is no

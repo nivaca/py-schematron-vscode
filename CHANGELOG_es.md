@@ -7,6 +7,13 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
+## Sin publicar
+
+- El guion de publicación (`tools/release.py`) pone la etiqueta con
+  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
+  quien etiqueta, para que GitHub la muestre como verificada; los commits
+  conservan la suya.
+
 ## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
