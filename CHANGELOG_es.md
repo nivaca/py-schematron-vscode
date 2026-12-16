@@ -10,9 +10,9 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 ## Sin publicar
 
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+  nivaca@fastmail.com, la dirección principal de la clave de firma, como
+  la de quien etiqueta, para que GitHub la muestre como verificada; los
+  commits conservan la suya.
 
 ## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 

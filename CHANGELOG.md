@@ -10,7 +10,7 @@ changed. The releases, with their `.vsix` files, are on
 ## Unreleased
 
 - The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
+  nivaca@fastmail.com, the primary address of the signing key, as the
   tagger's, so that GitHub shows the tag as verified; the commits keep
   their own address.
 
