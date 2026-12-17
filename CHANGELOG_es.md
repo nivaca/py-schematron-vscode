@@ -9,6 +9,12 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-schematron-vscode-VERSIÓN-source.zip`, hecho con `git archive`), con
+  su firma, un `SHA256SUMS` firmado y la clave pública; antes era un
+  `.tar.gz`. `dist/` ya no guarda una copia: el ZIP de la versión, que se
+  guarda allí, tiene los mismos archivos. `tools/zenodo.py` sigue aceptando
+  un depósito con `.tar.gz`, como los borradores de antes.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
   nivaca@fastmail.com, la dirección principal de la clave de firma, como
   la de quien etiqueta, para que GitHub la muestre como verificada; los
