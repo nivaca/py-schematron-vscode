@@ -15,10 +15,8 @@ changed. The releases, with their `.vsix` files, are on
   `.tar.gz`. `dist/` no longer keeps a copy of it: the ZIP of the release,
   kept there, has the same files. `tools/zenodo.py` still takes a deposit
   with a `.tar.gz`, as older drafts have.
-- The release script (`tools/release.py`) makes the tag with
-  nivaca@fastmail.com, the primary address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+- The release script (`tools/release.py`) makes the tag with the address of
+  the signing key as the tagger's, so that GitHub shows the tag as verified.
 
 ## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 

@@ -293,7 +293,8 @@ says so.
 
 ## License
 
-Copyright (C) 2026 Nicolas Vaughan. Free software under the GNU General
+Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>.
+Free software under the GNU General
 Public License, version 3 or later; see [LICENSE](https://github.com/nivaca/py-schematron-vscode/blob/main/LICENSE).
 
 ## Building

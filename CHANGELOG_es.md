@@ -15,10 +15,9 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
   `.tar.gz`. `dist/` ya no guarda una copia: el ZIP de la versión, que se
   guarda allí, tiene los mismos archivos. `tools/zenodo.py` sigue aceptando
   un depósito con `.tar.gz`, como los borradores de antes.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nivaca@fastmail.com, la dirección principal de la clave de firma, como
-  la de quien etiqueta, para que GitHub la muestre como verificada; los
-  commits conservan la suya.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección de la clave de firma como la de quien etiqueta, para que GitHub
+  la muestre como verificada.
 
 ## 0.13.1 — 2026-12-01 (py-schematron.py 2.9)
 

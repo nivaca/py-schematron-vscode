@@ -4,6 +4,10 @@
   "description": "Validates XML/TEI documents against Schematron rules (from a .sch, an ODD or a RelaxNG with embedded rules) and, optionally, RelaxNG structure via jing, as you type. Requires Python 3 with the saxonche and lxml libraries: see 'Before you start'.",
   "version": "0.13.1",
   "publisher": "NicolasVaughan",
+  "author": {
+    "name": "Nicolas Vaughan",
+    "email": "nicolasvaughan@proton.me"
+  },
   "icon": "images/icon.png",
   "galleryBanner": {
     "color": "#1e3a5f",
