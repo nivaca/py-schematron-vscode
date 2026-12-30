@@ -7,7 +7,7 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
-## Sin publicar
+## 0.14.0 — 2026-12-29 (py-schematron.py 2.10)
 
 - Basta Python 3.14 o posterior (antes, 3.15), para `py-schematron.py`,
   los instaladores que ejecuta la extensión y el script de publicación.
