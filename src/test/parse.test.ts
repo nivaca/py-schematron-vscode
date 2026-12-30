@@ -230,9 +230,9 @@ test('jingCommand: the setting (a .jar with Java), else $JING, $JING_JAR, jing',
 
 
 test('installerHome: the folder that holds the installer\'s venv/', () => {
-  assert.equal(installerHome('linux', '/home/a', {}), '/home/a/.local/share/py-schematron');
-  assert.equal(installerHome('linux', '/home/a', { XDG_DATA_HOME: '/d' }), '/d/py-schematron');
-  assert.equal(installerHome('darwin', '/Users/a', {}), '/Users/a/Library/Application Support/py-schematron');
+  assert.equal(installerHome('linux', '/home/a', {}), path.join('/home/a', '.local', 'share', 'py-schematron'));
+  assert.equal(installerHome('linux', '/home/a', { XDG_DATA_HOME: '/d' }), path.join('/d', 'py-schematron'));
+  assert.equal(installerHome('darwin', '/Users/a', {}), path.join('/Users/a', 'Library', 'Application Support', 'py-schematron'));
   // (path is the host's: on Windows these are backslashes throughout)
   assert.ok(installerHome('win32', 'C:\\Users\\a', { LOCALAPPDATA: 'C:\\Users\\a\\AppData\\Local' })
     .endsWith('py-schematron'));
