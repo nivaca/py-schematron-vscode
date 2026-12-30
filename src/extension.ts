@@ -478,7 +478,7 @@ async function setup(options: { yes?: boolean; args?: string[] } = {}): Promise<
       'Schematron: install saxonche and lxml with py-schematron\'s installer?',
       { modal: true, detail:
         'The installer comes with the extension. It:\n' +
-        '• looks for Python 3.15 or later on this computer (it does not install Python itself);\n' +
+        '• looks for Python 3.14 or later on this computer (it does not install Python itself);\n' +
         `• makes a Python environment with saxonche and lxml in ${home}, with the latest ` +
         'release of py-schematron and the two TEI stylesheets that ODD schemas need;\n' +
         `• adds the commands ${process.platform === 'win32' ? 'py-schematron and py-schematron-all'

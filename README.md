@@ -9,7 +9,7 @@ the Problems panel.
 
 ## Before you start
 
-> **This extension needs Python 3.15 or later on your computer, with two
+> **This extension needs Python 3.14 or later on your computer, with two
 > extra Python libraries: `saxonche` and `lxml`.** You install Python
 > yourself (step 1). The two libraries the extension can install for you,
 > with one command (step 2), and it then finds them by itself. Without
@@ -22,16 +22,16 @@ Open a terminal. In VS Code: menu **Terminal → New Terminal**. Then type:
 
 | System | Type this | You should see |
 |---|---|---|
-| Linux, macOS | `python3 --version` | `Python 3.15` or a higher number |
-| Windows | `py --version` | `Python 3.15` or a higher number |
+| Linux, macOS | `python3 --version` | `Python 3.14` or a higher number |
+| Windows | `py --version` | `Python 3.14` or a higher number |
 
 If you get an error such as *command not found*, install Python first:
 
 - **Windows and macOS:** download it from <https://www.python.org/downloads/>
-  and run the installer (or `winget install Python.Python.3.15` on Windows,
-  `brew install python@3.15` on macOS).
-- **Linux:** use your system's packages, e.g. `sudo apt install python3.15
-  python3.15-venv` (Debian, Ubuntu) or `sudo dnf install python3.15`
+  and run the installer (or `winget install Python.Python.3.14` on Windows,
+  `brew install python@3.14` on macOS).
+- **Linux:** use your system's packages, e.g. `sudo apt install python3.14
+  python3.14-venv` (Debian, Ubuntu) or `sudo dnf install python3.14`
   (Fedora).
 
 Then close the terminal, open a new one, and check again.
@@ -47,7 +47,7 @@ A dialog says what will happen and asks for your consent. When you click
 **Install**, the extension runs py-schematron's installer, which comes with
 the extension (in its `installers/` folder). The installer:
 
-- looks for Python 3.15 or later on your computer (it does not install
+- looks for Python 3.14 or later on your computer (it does not install
   Python itself: that is step 1);
 - makes a Python environment of its own with saxonche and lxml, together
   with the latest release of py-schematron and the two TEI stylesheets that
@@ -76,7 +76,7 @@ says so instead, because that setting takes precedence, and its button
 **Use the Installed Python** empties it.
 
 If it fails, the error says why, with the installer's own words (for
-instance *py-schematron needs Python 3.15 or later, and none was found*),
+instance *py-schematron needs Python 3.14 or later, and none was found*),
 and **Output › Schematron** has all its messages and the common causes; see
 [If something goes wrong](#if-something-goes-wrong). Run the command again
 to update the libraries and py-schematron later on.
@@ -175,8 +175,8 @@ Without jing, the extension simply skips the structural checks.
 | What you see | What to do |
 |---|---|
 | *The Python interpreter "…" does not have the 'saxonche' module* | Step 2 was skipped, or `schematron.pythonPath` names another Python: click **Install Automatically…** in that message (or run **Schematron: Install saxonche and lxml…**) and empty that setting. The message's **Setup Guide** button opens these instructions. |
-| *the installer failed (exit code 1): … py-schematron needs Python 3.15 or later, and none was found* | Install Python first (step 1), then close and reopen VS Code, so that it sees the new Python, and run **Schematron: Install saxonche and lxml…** again. |
-| *the installer failed … a Python environment could not be made … install python3-venv* | Debian and Ubuntu leave Python's `venv` module out: `sudo apt install python3.15-venv`, then run the command again. |
+| *the installer failed (exit code 1): … py-schematron needs Python 3.14 or later, and none was found* | Install Python first (step 1), then close and reopen VS Code, so that it sees the new Python, and run **Schematron: Install saxonche and lxml…** again. |
+| *the installer failed … a Python environment could not be made … install python3-venv* | Debian and Ubuntu leave Python's `venv` module out: `sudo apt install python3.14-venv`, then run the command again. |
 | *the installer failed …* with *URLError*, *timed out* or *Could not find a version that satisfies the requirement saxonche* | The installer could not reach GitHub or PyPI: check the internet connection (or the proxy), then run the command again. If PyPI has no saxonche for your system and Python, install by hand (step 3) with another Python. |
 | *sh could not be started* or *powershell.exe could not be started*, so the installer could not run | The installer needs `sh` (Linux, macOS) or PowerShell (Windows). Install the libraries by hand instead (step 3). |
 | *the installer was cancelled*, or it takes very long | It stops after 15 minutes. **Output › Schematron** shows where it was: usually pip downloading saxonche (about 40 MB). |

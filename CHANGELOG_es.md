@@ -9,8 +9,8 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 
 ## Sin publicar
 
-- El script de publicación (`tools/release.py`) corre con Python 3.14 o
-  posterior (antes pedía 3.15).
+- Basta Python 3.14 o posterior (antes, 3.15), para `py-schematron.py`,
+  los instaladores que ejecuta la extensión y el script de publicación.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-schematron-vscode-VERSIÓN-source.zip`, hecho con `git archive`), con
   su firma, un `SHA256SUMS` firmado y la clave pública; antes era un

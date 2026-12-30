@@ -32,7 +32,7 @@ Con `schematron.pythonPath` vacío, la extensión usa el Python del entorno que 
 
 ### Instalar saxonche y lxml desde VS Code
 
-Las bibliotecas no pueden ir dentro del `.vsix`: están compiladas para cada sistema y cada versión de Python, y saxonche sola pesa casi 40 MB. El `.vsix` lleva en cambio los instaladores de py-schematron (`installers/`, copiados por `tools/sync-plugins.py` del programa), y la orden *Schematron: Install saxonche and lxml…* los ejecuta: `install.sh` con `sh`, o `install.ps1` con PowerShell en Windows. El error de una biblioteca que falta la ofrece como primer botón. Antes de empezar, un diálogo dice qué hace el instalador, dónde deja las cosas y que necesita internet. Mientras trabaja, una notificación con un botón para cancelar; todo lo que escribe el instalador va a la salida de Schematron, línea por línea. Si falla, el error da las últimas líneas del instalador (por ejemplo, que no encontró Python 3.15) y la salida enumera las causas habituales; si funciona, vuelve a validar los documentos abiertos con el Python nuevo, o avisa de que `schematron.pythonPath` sigue nombrando otro y ofrece vaciarlo. La copia de py-schematron.py encuentra además las hojas de TEI que descargó el instalador.
+Las bibliotecas no pueden ir dentro del `.vsix`: están compiladas para cada sistema y cada versión de Python, y saxonche sola pesa casi 40 MB. El `.vsix` lleva en cambio los instaladores de py-schematron (`installers/`, copiados por `tools/sync-plugins.py` del programa), y la orden *Schematron: Install saxonche and lxml…* los ejecuta: `install.sh` con `sh`, o `install.ps1` con PowerShell en Windows. El error de una biblioteca que falta la ofrece como primer botón. Antes de empezar, un diálogo dice qué hace el instalador, dónde deja las cosas y que necesita internet. Mientras trabaja, una notificación con un botón para cancelar; todo lo que escribe el instalador va a la salida de Schematron, línea por línea. Si falla, el error da las últimas líneas del instalador (por ejemplo, que no encontró Python 3.14) y la salida enumera las causas habituales; si funciona, vuelve a validar los documentos abiertos con el Python nuevo, o avisa de que `schematron.pythonPath` sigue nombrando otro y ofrece vaciarlo. La copia de py-schematron.py encuentra además las hojas de TEI que descargó el instalador.
 
 ### jing en Windows
 
@@ -54,7 +54,7 @@ En GitHub las dos clases de prueba corren en Linux con cada cambio, y en Windows
 
 Necesita Visual Studio Code 1.85 o posterior, en Linux, macOS o Windows, los tres probados en GitHub; no funciona en espacios de trabajo virtuales. En Linux conviene la versión nativa (RPM o deb) y no la Flatpak, que no ve el Python ni el jing del sistema.
 
-Para validar necesita Python 3.15 o posterior con saxonche y lxml; lo más simple es el instalador de py-schematron, cuyo Python la extensión usa por su cuenta. jing es opcional, para la estructura RelaxNG: en Linux y macOS como orden, en Windows como `jing.jar` con Java.
+Para validar necesita Python 3.14 o posterior con saxonche y lxml; lo más simple es el instalador de py-schematron, cuyo Python la extensión usa por su cuenta. jing es opcional, para la estructura RelaxNG: en Linux y macOS como orden, en Windows como `jing.jar` con Java.
 
 Solo necesita internet para descargar los esquemas remotos la primera vez, o al refrescarlos. Nunca escribe en los documentos que valida.
 

@@ -251,7 +251,7 @@ test('setupReason: the installer\'s last lines, without the command line', () =>
   assert.equal(setupReason('$ sh install.sh\n\nfirst\n\nsecond\n'), 'first second');
   assert.equal(setupReason('a\nb\r\nc\nd\n'), 'b c d');
   assert.equal(setupReason('$ sh install.sh\n\n'), undefined);
-  assert.match(SETUP_CAUSES, /Python 3\.15/);
+  assert.match(SETUP_CAUSES, /Python 3\.14/);
 });
 
 test('the installers that the setup command runs come with the extension', () => {

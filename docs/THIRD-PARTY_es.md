@@ -16,7 +16,7 @@ Con qué corre la extensión
 | Software | Para qué se usa | Licencia |
 |---|---|---|
 | [Visual Studio Code](https://code.visualstudio.com/) 1.85 o posterior, u otro editor hecho a partir de Code - OSS | El editor y su API de extensiones | MIT (el código de Code - OSS); las compilaciones de Microsoft tienen su propia licencia de producto |
-| [Python](https://www.python.org/) 3.15 o posterior, con su biblioteca estándar | Ejecuta `py-schematron.py` | Python Software Foundation License (PSF-2.0) |
+| [Python](https://www.python.org/) 3.14 o posterior, con su biblioteca estándar | Ejecuta `py-schematron.py` | Python Software Foundation License (PSF-2.0) |
 | [saxonche](https://pypi.org/project/saxonche/) (SaxonC-HE, de Saxonica) | Evalúa las reglas Schematron con XPath 3.1, en `py-schematron.py` | Mozilla Public License 2.0 (MPL-2.0) |
 | [lxml](https://lxml.de/) | Halla la línea y el `xml:id` de cada infracción, en `py-schematron.py` | BSD-3-Clause |
 | [libxml2](https://gitlab.gnome.org/GNOME/libxml2) y [libxslt](https://gitlab.gnome.org/GNOME/libxslt) | Las bibliotecas en C bajo lxml (incluidas en sus wheels) | MIT |
