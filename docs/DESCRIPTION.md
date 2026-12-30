@@ -13,7 +13,7 @@ he ran in the terminal would show while he wrote.  It began on 12
 November in the `vscode/` folder of the program's repository, and has
 had a repository of its own since version 0.6.0; its name and ID
 (`NicolasVaughan.validate-schematron`) have not changed through the
-program's renamings.  Here I explain how it was made, in nine stages.
+program's renamings.  Here I explain how it was made, in ten stages.
 
 The extension is free software, under the GNU General Public License,
 version 3 or later (until 0.5.2 it was under the MIT licence).  It has
@@ -198,6 +198,15 @@ release tools come from py-schematron 2.9, where the same change was
 made: the installer no longer falls back to Codeberg, and `tools/release.py` has no Codeberg steps.  The repository on
 Codeberg stays, but it is no longer kept up to date.  The tests on
 Windows and macOS are now left for the runs I start by hand.
+
+10. Python 3.14 is enough
+-------------------------
+
+Since 0.14.0 the extension asks for Python 3.14 or later, not 3.15, as
+py-schematron 2.10 does, whose program and installers it carries.  On
+Windows Python writes UTF-8 by default only from 3.15 on, and the
+extension reads the reports as UTF-8; with 3.14 py-schematron.py now
+takes care of it.
 
 Testing
 -------

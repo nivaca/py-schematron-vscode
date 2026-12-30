@@ -1,4 +1,4 @@
-# py-schematron-vscode 0.13.1: descripción
+# py-schematron-vscode 0.14.0: descripción
 
 ## Análisis
 
@@ -57,6 +57,8 @@ Necesita Visual Studio Code 1.85 o posterior, en Linux, macOS o Windows, los tre
 Para validar necesita Python 3.14 o posterior con saxonche y lxml; lo más simple es el instalador de py-schematron, cuyo Python la extensión usa por su cuenta. jing es opcional, para la estructura RelaxNG: en Linux y macOS como orden, en Windows como `jing.jar` con Java.
 
 Solo necesita internet para descargar los esquemas remotos la primera vez, o al refrescarlos. Nunca escribe en los documentos que valida.
+
+Hasta la versión 0.13.1 pedía Python 3.15; desde la 0.14.0 basta la 3.14, como en py-schematron 2.10.
 
 ## Ambiente
 
