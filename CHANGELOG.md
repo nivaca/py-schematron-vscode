@@ -7,6 +7,12 @@ changed. The releases, with their `.vsix` files, are on
 0.5.12 they were published in
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
+## 0.14.1 — 2027-01-01 (py-schematron.py 2.11)
+
+- The documentation was revised, in English and in Spanish: plainer wording,
+  no contractions, and curly quotes in the Spanish.
+- Its copy of `py-schematron.py` is that of 2.11, which works as 2.10.
+
 ## 0.14.0 — 2026-12-29 (py-schematron.py 2.10)
 
 - Python 3.14 or later is enough (it was 3.15), for `py-schematron.py`, the
@@ -64,14 +70,14 @@ changed. The releases, with their `.vsix` files, are on
 
 ## 0.12.2 — 2026-11-27 (py-schematron.py 2.7)
 
-- `tools/zenodo.py`: the description of the deposit is now the whole
-  README of the tag, in HTML. The draft also gets the contributor (the
-  project leader), the languages, the copyright, the repository on GitHub,
-  the programming language and the development status, these last through
-  Zenodo's records API (its deposit API doesn't take them). The token can
-  be kept in the desktop keyring (`secret-tool store --label="Zenodo
-  token" service zenodo`) instead of `$ZENODO_TOKEN`; `tools/zenodo.py
-  check-token` says whether there is one.
+- `tools/zenodo.py`: the description of the deposit is now the whole README
+  of the tag, in HTML. The draft also gets the contributor (the project
+  leader), the languages, the copyright, the repository on GitHub, the
+  programming language and the development status, these last through
+  Zenodo's records API (its deposit API does not take them). The token can
+  be kept in the desktop keyring
+  (`secret-tool store --label="Zenodo token" service zenodo`) instead of
+  `$ZENODO_TOKEN`; `tools/zenodo.py check-token` says whether there is one.
 
 - `tools/zenodo.py` prepares the deposit of a release for Zenodo. `collect`
   puts in `build/zenodo/` the tree of the tag as

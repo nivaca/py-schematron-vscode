@@ -1,7 +1,7 @@
 Software libre que usa py-schematron-vscode
 ===========================================
 
-py-schematron-vscode (la extensión «Schematron Validator») es software
+py-schematron-vscode (la extensión “Schematron Validator”) es software
 libre, bajo la Licencia Pública General de GNU, versión 3 o posterior
 (GPL-3.0-or-later).  El `.vsix` contiene solo el código compilado de la
 extensión y una copia de `py-schematron.py`, de

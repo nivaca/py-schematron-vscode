@@ -1,9 +1,10 @@
 # Schematron Validator for VS Code
 
-Validates XML/TEI documents against Schematron rules with `py-schematron.py`,
-the program of [py-schematron](https://github.com/nivaca/py-schematron). It can also check
-RelaxNG structure with jing. Results appear as squiggles in the editor and in
-the Problems panel.
+Validates XML/TEI documents against Schematron rules with
+`py-schematron.py`, the program of
+[py-schematron](https://github.com/nivaca/py-schematron). It can also check
+RelaxNG structure with jing. Results appear as squiggles in the editor and
+in the Problems panel.
 
 ![The extension on a TEI document: errors underlined, the message of one, the Problems panel and the count in the status bar](https://raw.githubusercontent.com/nivaca/py-schematron/main/docs/img/vscode_dark.png)
 
@@ -101,9 +102,9 @@ explains the installer in detail, and how to remove what it installs.
 
 ### 3. Or install them by hand, instead
 
-Skip this if you used step 2. To manage the Python yourself, put the
-two libraries into a folder of their own, a *virtual environment*, so that
-they don't interfere with anything else on your computer. (Recent Linux and
+Skip this if you used step 2. To manage the Python yourself, put the two
+libraries into a folder of their own, a *virtual environment*, so that they
+do not interfere with anything else on your computer. (Recent Linux and
 macOS systems refuse `pip install` outside one, with an
 *externally-managed-environment* error.) Copy these two lines into the
 terminal, one at a time:
@@ -125,10 +126,10 @@ py -m venv $HOME\.venvs\schematron
 The second line downloads the libraries; it ends with *Successfully
 installed … lxml … saxonche …*.
 
-**Then tell the extension which Python to use.** Open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on macOS),
-type **Schematron: Select Python Interpreter…** and press Enter. A file
-picker opens in the `.venvs` folder made above. Go into `schematron`
-and choose:
+**Then tell the extension which Python to use.** Open the Command Palette
+(**Ctrl+Shift+P**, or **Cmd+Shift+P** on macOS), type **Schematron: Select
+Python Interpreter…** and press Enter. A file picker opens in the `.venvs`
+folder made above. Go into `schematron` and choose:
 
 | System | The file to choose |
 |---|---|
@@ -196,12 +197,13 @@ and Windows, but has not been tried there yet.
   `.xml` files that carry an `<?xml-model?>` processing instruction, or for
   any XML file when `schematron.schema` is set. You can also run
   **Schematron: Validate Current File** from the Command Palette.
-- **Schematron layer:** runs `py-schematron.py --json`. The schema is auto-detected
-  from `<?xml-model?>` (with the same download cache and classification as the
-  command-line tool) or taken from your settings. Each failed `assert` or
-  successful `report` becomes a diagnostic on the offending element's line.
-  The pattern id is shown as the diagnostic code. A rule's `role="warning"` or
-  `role="info"` sets its severity; everything else is an error.
+- **Schematron layer:** runs `py-schematron.py --json`. The schema is
+  auto-detected from `<?xml-model?>` (with the same download cache and
+  classification as the command-line tool) or taken from your settings. Each
+  failed `assert` or successful `report` becomes a diagnostic on the
+  offending element's line. The pattern id is shown as the diagnostic code.
+  A rule's `role="warning"` or `role="info"` sets its severity; everything
+  else is an error.
 - **RelaxNG layer:** if the schema source is a `.rng` file and jing is
   installed, jing's structural errors are added with line and column.
 - **Incomplete results:** rules that fail to evaluate (XPath errors) are
@@ -293,13 +295,14 @@ says so.
 
 ## License
 
-Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>.
-Free software under the GNU General
-Public License, version 3 or later; see [LICENSE](https://github.com/nivaca/py-schematron-vscode/blob/main/LICENSE).
+Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>. Free software
+under the GNU General Public License, version 3 or later; see
+[LICENSE](https://github.com/nivaca/py-schematron-vscode/blob/main/LICENSE).
 
 ## Building
 
-From a clone of [py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode):
+From a clone of
+[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode):
 
 ```sh
 npm install

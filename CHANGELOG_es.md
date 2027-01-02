@@ -7,6 +7,13 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 0.5.12 se publicaban en
 [py-schematron](https://github.com/nivaca/py-schematron/releases).
 
+## 0.14.1 — 2027-01-01 (py-schematron.py 2.11)
+
+- La documentación, revisada en español y en inglés: redacción más llana, y
+  comillas “ ” en español.
+- Su copia de `py-schematron.py` es la de la 2.11, que funciona como la
+  2.10.
+
 ## 0.14.0 — 2026-12-29 (py-schematron.py 2.10)
 
 - Basta Python 3.14 o posterior (antes, 3.15), para `py-schematron.py`,
@@ -34,7 +41,7 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
 - Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a
   mano.
 
-- «Validating against an ODD», en el README, dice que la orden de
+- “Validating against an ODD”, en el README, dice que la orden de
   instalación descarga las hojas de TEI, que la extensión luego encuentra.
 
 ## 0.13.0 — 2026-12-01 (py-schematron.py 2.8)
@@ -54,7 +61,7 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
   propio instalador (sus últimas líneas) y la salida enumera las causas
   habituales; si funciona, se validan de nuevo los documentos abiertos, o
   un mensaje avisa de que `schematron.pythonPath` sigue nombrando otro
-  Python y ofrece vaciarlo. «Before you start», en el README, lo explica
+  Python y ofrece vaciarlo. “Before you start”, en el README, lo explica
   paso a paso, con una tabla de fallos.
 - La copia de py-schematron.py encuentra también las hojas de TEI que
   descargó el instalador, de modo que los esquemas ODD funcionan después
@@ -64,7 +71,7 @@ cambió. Las versiones, con sus archivos `.vsix`, están en
   (`SCHEMATRON_IT_SETUP=1`).
 
 - La copia de py-schematron.py concuerda en número en su informe de
-  texto cuando hay una sola infracción («1 infracción», no «1 infracciones»).
+  texto cuando hay una sola infracción (“1 infracción”, no “1 infracciones”).
 
 ## 0.12.2 — 2026-11-27 (py-schematron.py 2.7)
 
